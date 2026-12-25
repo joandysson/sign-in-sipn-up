@@ -5,26 +5,30 @@
   "main": "server.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsnd --transpile-only --ignore-watch node_modules --respawn src/server.ts",
-    "typeorm": "tsnd ./node_modules/typeorm/cli.js"
+    "dev": "node --watch -r ts-node/register/transpile-only src/server.ts",
+    "typeorm": "typeorm-ts-node-commonjs -d src/database/dataSource.ts"
   },
   "keywords": [],
   "author": "Joandysson Gama",
   "email": "joandysson.gama@gmail.com",
   "license": "MIT",
   "dependencies": {
-    "bcrypt": "^5.0.0",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
     "cors": "^2.8.5",
-    "express": "^4.17.1",
-    "jsonwebtoken": "^8.5.1",
-    "sqlite3": "^5.0.0",
-    "typeorm": "^0.2.28"
+    "dotenv": "^17.4.2",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@types/bcrypt": "^3.0.0",
-    "@types/cors": "^2.8.7",
-    "@types/express": "^4.17.8",
-    "@types/jsonwebtoken": "^8.5.0",
-    "ts-node-dev": "^1.0.0-pre.62"
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.25",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   }
 }

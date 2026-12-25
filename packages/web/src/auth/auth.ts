@@ -14,7 +14,7 @@ export async function singIn(email:string, password:string) {
         throw new Error('error at authetication');
 
     } catch (error) {
-        console.error(error.message);
+        console.error(error instanceof Error ? error.message : String(error));
         return
     }
 }
@@ -24,7 +24,7 @@ export async function singUp(name: string, email: string, password: string) {
         const response = await api().post('api/v1/register', {name, email, password})
         return response.data;
     } catch (error) {
-        console.error(error.message);
+        console.error(error instanceof Error ? error.message : String(error));
         return false
     }
 }
@@ -49,7 +49,7 @@ export async function logout(){
             return true;
         }
     } catch (error) {
-        console.error(error.message);
+        console.error(error instanceof Error ? error.message : String(error));
         return false;
     }
 }

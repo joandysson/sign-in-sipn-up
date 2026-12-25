@@ -21,7 +21,7 @@ sign-in-sign-up
 
 Technologies that I used to develop this application
 
-- [Node.js](https://nodejs.org/en/)
+- [Node.js](https://nodejs.org/en/) 24.11+ (24 LTS) or 26+
 - [ReactJS](https://reactjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Express](https://expressjs.com/pt-br/)
@@ -32,8 +32,8 @@ Technologies that I used to develop this application
 
 ### Requirements
 
-- [Node.js](https://nodejs.org/en/)
-- [Yarn](https://classic.yarnpkg.com/)
+- [Node.js](https://nodejs.org/en/) 24.11+ (24 LTS) or 26+
+- [npm](https://www.npmjs.com/)
 
 
 ## 💻 Getting started
@@ -47,19 +47,20 @@ Import the `Auth.postman_collection.json` on Insomnia App or click on [Run in po
 ```
 # Install
 
-$ yarn
+$ npm ci
 
-# Run migrations
+# Fresh test database only: set TYPEORM_DATABASE to an unused SQLite path before running migrations.
+# Existing historical migrations can drop tables; back up existing databases and verify migration history before running them.
 
-$ yarn server typeorm  migration:run
+$ npm run server -- typeorm -- migration:run
 
 # Run server
 
-$ yarn server dev
+$ npm run server -- dev
 
 # Run web
 
-$ yarn web start
+$ npm run web -- start
 
 ```
 
