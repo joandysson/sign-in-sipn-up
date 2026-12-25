@@ -1,5 +1,3 @@
 {
-  "src/**/*.ts": [
-    "eslint --ext ts --fix"
-  ]
+  "packages/*/src/**/*.{ts,tsx}": ["eslint --fix"]
 }

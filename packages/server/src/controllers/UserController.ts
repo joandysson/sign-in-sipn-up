@@ -15,7 +15,7 @@ interface Req extends Request {
 const store = async (req:Req, res:Response) => {
     const { name, email, password } = req.body;
 
-    const user: User | undefined =  await User.findOne({email});
+    const user: User | null =  await User.findOneBy({email});
     if(user) return res.json({message: 'user alraedy'});
 
     const insertUser: User = User.create({

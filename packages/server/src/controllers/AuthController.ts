@@ -26,7 +26,7 @@ export default class AuthController {
     async login(request: Request, response: Response) {
 
         const { email, password } = request.body;
-        const user: User | undefined = await User.findOne({ email });
+        const user: User | null = await User.findOneBy({ email });
         if (!user) return response.status(403).send('user not found');
 
         const validPassword: Boolean = await user.comparePassword(password, user.password);
@@ -49,7 +49,7 @@ export default class AuthController {
         jwt.verify(bearerToken, JWT_TOKEN, async (err, data:any) => {
             if (err) return response.sendStatus(403);
 
-            if (!await Token.findOne({ token: bearerToken, deletedAt: IsNull() })) return response.sendStatus(403)
+            if (!await Token.findOneBy({ token: bearerToken, deletedAt: IsNull() })) return response.sendStatus(403)
 
             const acecssToken = await generateAccessToken({ user: data.user });
             Token.store(data.user.id, acecssToken)
@@ -73,7 +73,7 @@ export default class AuthController {
         const token = getToken(request);
         if(token === undefined) return response.sendStatus(401)
 
-        const result = await Token.findOne({token: token.split(' ')[1], deletedAt: IsNull()})
+        const result = await Token.findOneBy({token: token.split(' ')[1], deletedAt: IsNull()})
 
         if(!result){
             return response.sendStatus(401)
@@ -102,7 +102,7 @@ const getToken = (request: Request): string | undefined => {
 async function generateAccessToken(user: object | String | Buffer): Promise<string> {
 
     const token = jwt.sign(user, JWT_TOKEN, { expiresIn: '1d' });
-    if (await Token.findOne({ 'token': token })) {
+    if (await Token.findOneBy({ 'token': token })) {
         return generateAccessToken(user);
     }
     return token;
